@@ -1,0 +1,1 @@
+"""Componente generado automáticamente por el Agente Desarrollador."""\n\ndef main():\n    print("Componente activo")\n\n\nif __name__ == "__main__":\n    main()

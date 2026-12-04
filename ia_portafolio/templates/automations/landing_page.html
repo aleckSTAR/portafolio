@@ -1,0 +1,264 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.nombre_completo }} - Portafolio Profesional</title>
+    <link rel="stylesheet" href="{% static 'automations/css/landing_page.css' %}">
+    <link rel="stylesheet" href="{% static 'automations/css/portfolio.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Portafolio</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#formacion">Formación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main id="portafolio">
+        {% if messages %}
+        <div class="messages" style="position: fixed; top: 80px; right: 1rem; z-index: 9999; width: 300px;">
+            {% for message in messages %}
+            <div style="padding: 0.75rem 1rem; margin-bottom: 0.5rem; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Sección Inicio -->
+        <section id="inicio">
+            <div class="hero">
+                {% if profile.foto_perfil %}
+                    <img src="{{ profile.foto_perfil.url }}" alt="{{ profile.nombre_completo }}" class="hero-photo">
+                {% else %}
+                    <div style="width: 200px; height: 200px; background: var(--bg-card); border-radius: 50%; margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center;">
+                        <span style="color: var(--text-secondary); font-size: 3rem;">{{ profile.nombre_completo|first }}</span>
+                    </div>
+                {% endif %}
+                
+                <h1>{{ profile.nombre_completo }}</h1>
+                <h2>{{ profile.titulo_especialidad }}</h2>
+                
+                <p>{{ profile.frase_presentacion|default:"Desarrollador de software apasionado por crear aplicaciones web modernas y soluciones tecnológicas innovadoras." }}</p>
+                
+                <div class="btn-group">
+                    <a href="#proyectos" class="btn">Conocer mis proyectos</a>
+                    <a href="#contacto" class="btn btn-secondary">Contacto</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Sobre mí -->
+        <section id="sobre-mi">
+            <div class="section-title">
+                <h2>Sobre mí</h2>
+                <p>Descripción personal y profesional</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <p class="text-lg mb-6" style="color: var(--text-secondary);">
+                    Desarrollo de software con experiencia en tecnologías modernas y un enfoque en la creación de soluciones robustas y escalables. 
+                    Apasionado por resolver problemas complejos y aprender nuevas tecnologías constantemente.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <h3 style="color: var(--accent-blue); margin-bottom: 0.5rem;">Intereses tecnológicos</h3>
+                        <ul style="color: var(--text-secondary);">
+                            <li>Desarrollo web full-stack</li>
+                            <li>Arquitectura de software</li>
+                            <li>Computación en la nube</li>
+                            <li>Desarrollo móvil</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--accent-blue); margin-bottom: 0.5rem;">Objetivos profesionales</h3>
+                        <ul style="color: var(--text-secondary);">
+                            <li>Liderar equipos de desarrollo innovadores</li>
+                            <li>Contribuir con software de código abierto</li>
+                            <li>Crear productos que impacten positivamente</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="padding: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;">
+                    <h3 style="color: var(--accent-blue); margin-bottom: 0.5rem;">Formación y trayectoria</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">
+                        Trayectoria profesional enfocada en el desarrollo de aplicaciones web y servicios backend, 
+                        con experiencia en múltiples lenguajes y frameworks modernos. 
+                        Experiencia práctica trabajando en proyectos colaborativos y entregando soluciones de calidad.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Habilidades -->
+        <section id="habilidades">
+            <div class="section-title">
+                <h2>Habilidades</h2>
+                <p>Organizadas por categorías</p>
+            </div>
+            
+            <div class="skills-grid">
+                {% for categoria in categorias %}
+                    <div class="skill-card">
+                        <h3>{{ categoria.nombre }}</h3>
+                        <div class="nivel">Experiencia variada</div>
+                        <div class="bar">
+                            <div class="fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="skill-card">
+                        <h3>Sin datos</h3>
+                        <p style="color: var(--text-muted);">No hay habilidades configuradas</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Sección Proyectos -->
+        <section id="proyectos">
+            <div class="section-title">
+                <h2>Proyectos</h2>
+                <p>Tarjetas visuales de mis proyectos</p>
+            </div>
+            
+            <div class="projects-grid">
+                {% for proyecto in proyectos %}
+                    <article class="project-card">
+                        {% if proyecto.imagen %}
+                            <img src="{{ proyecto.imagen.url }}" alt="{{ proyecto.titulo }}" class="project-image">
+                        {% else %}
+                            <div style="width: 100%; height: 180px; background: var(--bg-card); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.875rem;">
+                                Sin imagen
+                            </div>
+                        {% endif %}
+                        <div class="project-info">
+                            <h3>{{ proyecto.titulo }}</h3>
+                            <p class="tech">{{ proyecto.tecnologias_lista|join:", " }}</p>
+                            <div class="links">
+                                <a href="{{ proyecto.enlace_github }}" class="link" target="_blank" rel="noopener">GitHub</a>
+                                {% if proyecto.enlace_demo %}
+                                    <a href="{{ proyecto.enlace_demo }}" class="link" target="_blank" rel="noopener">Demo</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+                {% empty %}
+                    <div class="project-card">
+                        <div style="height: 180px; background: var(--bg-card); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.875rem;;">
+                            No hay proyectos aún
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Sección Formación Académica -->
+        <section id="formacion">
+            <div class="section-title">
+                <h2>Formación Académica</h2>
+                <p>Educación y certificaciones</p>
+            </div>
+            
+            <div class="education-list">
+                {% for edu in educacion %}
+                    <div class="education-item">
+                        <h3>{{ edu.carrera_especialidad }}</h3>
+                        <p class="institucion">{{ edu.institucion }}</p>
+                        <p class="fecha">{{ edu.fecha_inicio|date:"F Y" }} - {% if edu.fecha_fin %}{{ edu.fecha_fin|date:"F Y" }}{% else %}Presente{% endif %}</p>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; line-height: 1.6;">
+                            {{ edu.descripcion|default:"Sin descripción disponible"|linebreaksbr }}
+                        </p>
+                    </div>
+                {% empty %}
+                    <div class="education-item">
+                        <p style="color: var(--text-muted); text-align: center; padding: 2rem;">No hay formación académica registrada</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contacto">
+            <div class="section-title">
+                <h2>Contacto</h2>
+                <p>Habla conmigo</p>
+            </div>
+            
+            <div class="contact-form">
+                <form method="post" action="{% url 'landing_page' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" name="asunto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                    </div>
+                    <button type="submit">Enviar mensaje</button>
+                </form>
+            </div>
+            
+            <div style="margin-top: 3rem; padding: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;">
+                <h3 style="color: var(--accent-blue); margin-bottom: 1rem;">Enlaces profesionales</h3>
+                <div style="display: flex; gap: 1.5rem;">
+                    {% if profile.linkedin %}
+                        <a href="{{ profile.linkedin }}" class="link" target="_blank" rel="noopener">LinkedIn</a>
+                    {% endif %}
+                    {% if profile.github %}
+                        <a href="{{ profile.github }}" class="link" target="_blank" rel="noopener">GitHub</a>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{% static 'automations/js/portfolio.js' %}"></script>
+    
+    <script>
+        // Enlaces ancla suaves (compatibilidad con Django template tags)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mensajes de confirmación de Django - auto-ocultarse después de 5 segundos
+        const mensajeExito = document.querySelector('.alert-success');
+        if (mensajeExito) {
+            setTimeout(() => {
+                mensajeExito.style.transition = 'opacity 0.5s ease';
+                mensajeExito.style.opacity = '0';
+                setTimeout(() => mensajeExito.style.display = 'none', 500);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

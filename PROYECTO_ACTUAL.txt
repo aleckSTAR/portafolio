@@ -1,0 +1,145 @@
+=================================================================
+       ESTADO ACTUAL DEL PROYECTO IA_PORTAFOLIO
+=================================================================
+
+Fecha: 28 de noviembre de 2026
+Usuario: Jeison Alexis Sánchez Ante
+
+-----------------------------------------------------------------
+1. UBICACIÓN DEL PROYECTO
+-----------------------------------------------------------------
+Directorio: E:\proyecto\ia_portafolio\
+Archivos principales:
+  - ia_portafolio/          (configuración Django project)
+  - automations/            (app principal con modelos, vistas, templates)
+  - static/automations/css/  (estilos CSS - tema oscuro)
+  - static/automations/js/   (JavaScript - interactividad)
+  - templates/automations/   (HTML landing page)
+  - db.sqlite3              (base de datos con datos cargados)
+  - manage.py               (línea de comandos Django)
+
+-----------------------------------------------------------------
+2. QUÉ ESTÁ HECHO ACTUALMENTE
+-----------------------------------------------------------------
+✅ MODELOS CREADOS E INSCRITOS EN ADMIN:
+   - Profile: 12 campos (nombre, título, frase, descripción, intereses,
+     objetivos, foto_perfil, archivo_cv, correo, GitHub, LinkedIn, enlace_extra)
+   - SkillCategory y Skill: 5 categorías ("Lenguajes de programación",
+     "Desarrollo web", "Bases de datos", "Herramientas y tecnologías",
+     "Otras competencias") + 14 habilidades con niveles
+   - Project: título, descripción, imagen, tecnologías, fecha, GitHub,
+     demo, is_placeholder, orden
+   - Education: institución, carrera, fechas, descripción, orden
+   - ContactMessage: nombre, correo, asunto, mensaje, fecha_creación, leido
+
+✅ DATOS INICIALES CARGADOS:
+   - 2 proyectos provisionales con is_placeholder=True y etiqueta
+     "[Proyecto de ejemplo - Reemplazar]":
+     • Portafolio Personal
+     • API de Tareas
+   - 5 categorías de habilidades y 14 habilidades asociadas
+   - Educación: INACAP Ingeniería en Informática (2.º Año) + 3 certificaciones
+     oficiales (Infraestructura TI Segura, Desarrollador Full Stack,
+     Desarrollo de Aplicaciones Iniciales)
+
+✅ PERFIL DE JEISON ALEXIS SÁNCHEZ ANTE:
+   - Nombre: JEISON ALEXIS SÁNCHEZ ANTE
+   - Título: Estudiante de Ingeniería en Informática / Software (2.º Año)
+     • Soporte Técnico TI & Mantenimiento de Hardware
+   - GitHub: github.com/aleckSTAR
+   - Frase de presentación: Sobre su experiencia en soporte técnico,
+     mantenimiento de hardware, sistemas operativos multiplataforma,
+     bases de datos MySQL y desarrollo web asistido por IA
+   - Intereses tecnológicos: Sistemas operativos, hardware, soporte TI,
+     bases de datos MySQL, desarrollo web, IA
+   - Objetivos: Desarrollador full stack profesional, liderar equipos de
+     soporte TI o desarrollar aplicaciones innovadoras
+   - Educación: INACAP + 3 certificaciones oficiales
+
+✅ LANDING PAGE MODERNA:
+   - Tema oscuro profesional con colores: #070b14 (fondo), #131b2e (cards),
+     #00a8ff/#3b82f6 (acentos)
+   - Tipografía: Inter y JetBrains Mono desde Google Fonts
+   - Navegación anclada: #inicio, #sobre-mi, #habilidades, #proyectos,
+     #formacion, #contacto
+   - Menú hamburguesa en móvil, scroll suave, hover en tarjetas/botones
+   - IntersectionObserver para animaciones al hacer scroll
+   - Formulario de contacto con validación y mensajes django.messages
+
+✅ ARCHIVOS ESTÁTICOS CREADOS:
+   - static/automations/css/landing_page.css (estilos base previos)
+   - static/automations/css/portfolio.css (tema oscuro profesional - NUEVO)
+   - static/automations/js/portfolio.js (interactividad - NUEVO)
+
+✅ MIGRACIONES Y BASE DE DATOS:
+   - python manage.py makemigrations automations → creado 0001_initial.py
+   - python manage.py migrate → aplicadas exitosamente
+   - python manage.py check → "System check identified no issues (0 silenced)"
+
+-----------------------------------------------------------------
+3. PARA LEVANTAR EL SERVIDOR AHORA
+-----------------------------------------------------------------
+Comandos:
+  cd E:\proyecto\ia_portafolio
+  .venv\Scripts\python manage.py runserver
+  
+  Luego visitar:
+  - http://127.0.0.1:8000   (landing page del portafolio)
+  - http://127.0.0.1:8000/admin  (panel de administración)
+
+Credenciales admin (crear superusuario si no existe):
+  .venv\Scripts\python manage.py createsuperuser
+
+-----------------------------------------------------------------
+4. QUÉ FALTA PARA PUBLICAR COMPLETAMENTE
+-----------------------------------------------------------------
+📌 POR COMPLETAR (datos por llenar desde /admin):
+   - Correo electrónico del perfil Jeison
+   - Perfil de LinkedIn (aunque no estaba en el CV)
+   - Foto de perfil (ImageField)
+   - Archivo CV (FileField)
+   - Experiencia laboral detallada
+   - Proyectos reales (los 2 actuales son provisionales con etiqueta)
+   - Más proyectos de la carpeta de páginas por subir
+
+📄 PÁGINAS PARA SUBIR (que el usuario tiene):
+   - El usuario mencionó "las pag que tengo para subir"
+   - Estos serían adicionales al portafolio actual
+   - Deben agregarse como nuevos proyectos o secciones
+
+-----------------------------------------------------------------
+5. COMANDOS RÁPIDOS PARA CONTINUAR
+-----------------------------------------------------------------
+# Agregar nuevo proyecto desde admin:
+  1. Ir a http://127.0.0.1:8000/admin
+  2. Ir a "Proyectos" 
+  3. Hacer clic en "Añadir proyecto"
+  4. Llenar título, descripción, tecnologías, fecha, GitHub, demo
+  5. Marcar is_placeholder=False si no es ejemplo
+
+# Agregar habilidad nueva:
+  1. Ir a "Categorías de habilidad" 
+  2. Hacer clic en "Añadir categoría de habilidad"
+  3. Llenar nombre (ej. "Inteligencia Artificial")
+  4. Ir a "Habilidades" → "Añadir habilidad"
+  5. Llenar nombre, nivel, categoría, orden
+
+# Subir archivo CV o imagen:
+  1. Ir a "Perfiles" → Editar perfil Jeison
+  2. Subir foto en "Foto de perfil" (ImageField)
+  3. Subir CV en "Archivo CV" (FileField)
+
+-----------------------------------------------------------------
+6. PRÓXIMOS PASOS DEL USUARIO
+-----------------------------------------------------------------
+# 1. Publicar las páginas que tiene pendientes
+# 2. Agregar esos proyectos al portafolio
+# 3. Completar datos personales en /admin
+# 4. Subir imágenes/fotos reales
+# 5. Personalizar más el diseño si es necesario
+
+=================================================================
+                    FIN DEL REGISTRO ACTUAL
+=================================================================
+Fecha de creación: 28/11/2026
+Próxima acción: Usuario reanuda para publicar páginas y completar datos

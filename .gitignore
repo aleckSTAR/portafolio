@@ -1,0 +1,31 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secretos y configuración local
+.env
+
+# Base de datos local
+db.sqlite3
+db.sqlite3-journal
+
+# Archivos generados
+staticfiles/
+media/
+logs/
+*.log
+
+# Documentos personales
+certificados/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
